@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createCamera, setCameraPose } from "./camera.js";
-import { bindKeys } from "./input.js";
+import { bindInputs } from "./input.js";
 import { loadMap } from "./map.js";
 import { buildMaze, TILE_SIZE } from "./maze.js";
 import { createPlayer, directions, getNextPlayer } from "./player.js";
@@ -81,7 +81,7 @@ export async function startGame() {
     draw();
   }
 
-  bindKeys((action) => {
+  bindInputs(document.querySelector("#touch-controls"), (action) => {
     if (motion) return;
 
     const target = getNextPlayer(map, player, action);

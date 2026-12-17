@@ -220,8 +220,109 @@ kbd {
   font: 600 13px ui-monospace, monospace;
 }
 
+.touch-controls {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: ". forward ." "left backward right";
+  gap: 8px;
+  width: min(100%, 312px);
+  margin: 14px auto 0;
+}
+
+.touch-controls button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 1px solid #565d67;
+  border-radius: 8px;
+  color: #e9e7df;
+  background: linear-gradient(#292f37, #1e232b);
+  font: 600 12px/1.2 system-ui, sans-serif;
+  touch-action: manipulation;
+}
+
+.touch-controls button span {
+  color: var(--accent);
+  font-size: 21px;
+  line-height: 1;
+}
+
+.touch-controls button:active {
+  border-color: var(--accent);
+  background: #36342d;
+}
+
+.touch-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.touch-controls [data-action="forward"] {
+  grid-area: forward;
+}
+
+.touch-controls [data-action="left"] {
+  grid-area: left;
+}
+
+.touch-controls [data-action="backward"] {
+  grid-area: backward;
+}
+
+.touch-controls [data-action="right"] {
+  grid-area: right;
+}
+
 @media (max-width: 600px) {
   .viewport {
     aspect-ratio: 4 / 5;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .controls {
+    display: none;
+  }
+
+  .touch-controls {
+    display: grid;
+  }
+}
+
+@media (any-pointer: coarse) and (orientation: portrait) {
+  .viewport {
+    min-height: 0;
+    max-height: max(200px, calc(100dvh - 224px));
+  }
+}
+
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  .game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 25vw, 208px);
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 0;
+  }
+
+  .game h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .viewport {
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .touch-controls {
+    margin: 0;
   }
 }
