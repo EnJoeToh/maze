@@ -1,0 +1,9 @@
+# macOS metadata
+.DS_Store
+
+# Local development files
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example

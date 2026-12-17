@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>3D迷路</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="game">
+      <h1>3D迷路</h1>
+
+      <div class="viewport">
+        <div id="scene" class="scene"></div>
+        <dl id="hud" class="hud" hidden>
+          <div>
+            <dt>座標 (X, Z)</dt>
+            <dd id="coordinates"></dd>
+          </div>
+          <div>
+            <dt>方角</dt>
+            <dd><span id="heading-arrow" class="heading-arrow" aria-hidden="true"></span><span id="heading"></span></dd>
+          </div>
+        </dl>
+        <div id="radar" class="radar" role="img" aria-label="オートマップ、北が上" hidden>
+          <canvas id="radar-map" width="384" height="384" aria-hidden="true"></canvas>
+          <span class="radar-north" aria-hidden="true">北</span>
+        </div>
+        <p id="status" class="status" role="status">迷路を読み込み中…</p>
+      </div>
+
+      <ul class="controls" aria-label="キーボード操作">
+        <li><kbd>W</kbd> 前進</li>
+        <li><kbd>S</kbd> 後退</li>
+        <li><kbd>A</kbd> 左旋回</li>
+        <li><kbd>D</kbd> 右旋回</li>
+      </ul>
+    </main>
+
+    <script type="module">
+      try {
+        const { startGame } = await import("./js/main.js");
+        await startGame();
+      } catch (error) {
+        document.querySelector("#status").textContent = "迷路を起動できませんでした。";
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>
