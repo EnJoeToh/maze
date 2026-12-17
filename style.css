@@ -128,6 +128,55 @@ h1 {
   text-shadow: 0 1px 4px #000;
 }
 
+.goal-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.goal-notice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 20px;
+  border: 1px solid #ad9973;
+  border-radius: 8px;
+  color: #f3e8d4;
+  background: #18231ff5;
+  box-shadow: 0 8px 32px #0007, 0 0 24px #6fca9726;
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  animation: goal-arrival 320ms ease-out;
+}
+
+.goal-notice span {
+  display: grid;
+  width: 1.55em;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #e3bf8066;
+  border-radius: 50%;
+  color: var(--accent);
+  letter-spacing: normal;
+}
+
+@keyframes goal-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-notice:not([hidden]) {
+    animation: none;
+  }
+}
+
 .status {
   position: absolute;
   inset: 0;

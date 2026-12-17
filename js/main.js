@@ -14,6 +14,7 @@ export async function startGame() {
   const heading = document.querySelector("#heading");
   const headingArrow = document.querySelector("#heading-arrow");
   const status = document.querySelector("#status");
+  const goalNotice = document.querySelector("#goal-notice");
   const radarElement = document.querySelector("#radar");
   const radar = createRadar(document.querySelector("#radar-map"), map);
   let player = createPlayer(map.start);
@@ -65,7 +66,10 @@ export async function startGame() {
 
     if (progress === 1) {
       player = motion.target;
-      if (!motion.turn) radar.visit(player);
+      if (!motion.turn) {
+        radar.visit(player);
+        goalNotice.hidden = map.rows[player.z][player.x] !== "G";
+      }
       motion = null;
       setCameraPose(camera, player);
       updateHud();
